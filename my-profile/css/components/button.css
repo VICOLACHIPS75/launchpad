@@ -1,0 +1,46 @@
+/* ========== BUTTONS ========== */
+.btn-primary {
+  display: inline-block;
+  background-color: #E8533A;
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.15s ease;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-primary:hover {
+  background-color: #c9402a;
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.btn-primary.btn-large {
+  padding: 18px 36px;
+  font-size: 17px;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: #E8533A;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1.5px solid #E8533A;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn-secondary:hover {
+  background: #E8533A;
+  color: #fff;
+}

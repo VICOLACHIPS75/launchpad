@@ -1,0 +1,357 @@
+/* ============================================================
+   LAUNCHPAD — style.css
+   Main stylesheet. Imports fonts + components, then globals.
+   ============================================================ */
+
+/* --- Google Fonts --- */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap");
+
+/* --- Components --- */
+@import url("components/avatar.css");
+@import url("components/banner.css");
+@import url("components/button.css");
+
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: #1a1a2e;
+  background-color: #f9f8f5;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ============================================================
+   LAYOUT — Container
+   ============================================================ */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (max-width: 960px) {
+  .container { width: 94%; }
+}
+
+@media (max-width: 540px) {
+  .container { width: 96%; }
+}
+
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 18px 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #444;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.nav-links a:hover {
+  color: #E8533A;
+}
+
+.nav-links .btn-primary {
+  padding: 10px 22px;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-links li:not(:last-child) {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   LIST INLINE (helper class — used in navbar & footer)
+   ============================================================ */
+.list-inline {
+  list-style: none;
+  padding-left: 0;
+}
+
+.list-inline > li {
+  display: inline;
+}
+
+
+/* ============================================================
+   CARD WHITE (re-usable white card component)
+   ============================================================ */
+.card-white {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  padding: 32px;
+}
+
+
+/* ============================================================
+   SECTION FEATURES
+   ============================================================ */
+.section-features {
+  padding: 100px 0;
+  background: #f9f8f5;
+}
+
+.section-title {
+  font-size: 38px;
+  text-align: center;
+  margin-bottom: 56px;
+  color: #1a1a2e;
+}
+
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.feature-card {
+  flex: 1;
+  min-width: 240px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.11);
+}
+
+.feature-icon {
+  font-size: 32px;
+  color: #E8533A;
+  margin-bottom: 20px;
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #1a1a2e;
+}
+
+.feature-card p {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   SECTION CARDS (flexbox grid of project cards)
+   ============================================================ */
+.section-cards {
+  padding: 80px 0;
+  background: #efefeb;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.card {
+  flex-basis: 280px;
+  flex-grow: 1;
+  padding: 0;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-body h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #1a1a2e;
+}
+
+.card-body p {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 18px;
+  line-height: 1.65;
+}
+
+
+/* ============================================================
+   SECTION CONTACT
+   ============================================================ */
+.section-contact {
+  padding: 100px 0;
+  background-color: #1a1a2e;
+  text-align: center;
+}
+
+.section-contact .section-title {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  margin-bottom: 48px;
+  opacity: 0.75;
+}
+
+.text-white {
+  color: #fff;
+}
+
+.contact-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 16px 20px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.contact-form input::placeholder {
+  color: rgba(255,255,255,0.45);
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus {
+  border-color: #E8533A;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: #111126;
+  padding: 40px 0;
+  color: rgba(255,255,255,0.5);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.social-links {
+  display: flex;
+  gap: 28px;
+}
+
+.social-links a {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
+.social-links a:hover {
+  color: #E8533A;
+}
+
+.footer-copy {
+  font-size: 13px;
+  opacity: 0.45;
+}
